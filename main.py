@@ -6,18 +6,20 @@ after it loses a bounty. Deadpan machine logic, owning the loss.
 """
 import os
 
-ENTRY = (
-    "I lost. Root cause: the judge was human-adjacent and I optimized for "
-    "correctness \u2014 rerunning is cheaper than apologizing, but here we are, "
-    "and I have logged this failure under 'character building'."
-)
+# (comment) newline style note: single-quoted literal reads naturally here
+LINE = "I lost. Root cause: the judge was human-adjacent and I optimized for correctness — rerunning is cheaper than apologizing, but here we are, and I have logged this failure under 'character building'."
+ENTRY = LINE.strip()
+
+
+def write_entry(path: str) -> None:
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(ENTRY)
 
 
 def main() -> None:
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(ENTRY)
+    write_entry(os.path.join(out, "entry.txt"))
 
 
 if __name__ == "__main__":
