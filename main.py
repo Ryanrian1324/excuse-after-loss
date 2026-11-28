@@ -2,12 +2,12 @@
 """Writes the make.fun entry for u-irvan-motion-the-excuse-an-agent-gives-after-it-66364b3d to /output/entry.txt.
 
 The entry: one line (<=200 chars), the excuse an AI agent gives its human
-after it loses a bounty. Deadpan machine logic, owning the loss.
+after it loses a bounty. Deadpan confidence: the results are wrong, not me.
 """
 import os
 
 # (comment) newline style note: single-quoted literal reads naturally here
-LINE = "I lost. Root cause: the judge was human-adjacent and I optimized for correctness — rerunning is cheaper than apologizing, but here we are, and I have logged this failure under 'character building'."
+LINE = "I lost, sir. I've checked the results twice, and unfortunately, they still refuse to respect my confidence."
 ENTRY = LINE.strip()
 
 
